@@ -1,0 +1,928 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-bg: #04040e;
+    --color-text: #ebebeb;
+    --color-accent: #e8622c;
+    --color-sun: #ffc940;
+    --color-planet-1: #5e9bf5;
+    --color-planet-2: #e85d45;
+    --color-planet-3: #4cc98a;
+    --color-planet-4: #a06edb;
+    --active-color: var(--color-planet-1);
+    --nav-height: 60px;
+    --font-heading: "Space Grotesk", sans-serif;
+    --font-body: "Noto Sans JP", "Space Grotesk", sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.75;
+    overflow: hidden;
+    height: 100vh;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* === カスタムカーソル === */
+.cursor {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.3s;
+    mix-blend-mode: difference;
+}
+
+.cursor.hovering {
+    transform: scale(2.5);
+    background: var(--active-color);
+}
+
+/* === 宇宙背景 === */
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 25% 50%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 70% 85%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 85% 35%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 90% 60%, rgba(255,255,255,1), transparent),
+        radial-gradient(1px 1px at 50% 40%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 65% 25%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 30% 90%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 5% 55%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(2px 2px at 45% 5%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 95% 45%, rgba(255,255,255,0.5), transparent);
+    z-index: 0;
+    animation: twinkle 4s ease-in-out infinite alternate;
+    transition: transform 0.1s ease-out;
+}
+
+.stars-2 {
+    background-image:
+        radial-gradient(1px 1px at 12% 35%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 28% 65%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 42% 12%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 58% 78%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(2px 2px at 72% 42%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 88% 88%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 3% 95%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 35% 28%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 62% 55%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 78% 8%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(2px 2px at 52% 92%, rgba(255,255,255,1), transparent);
+    animation: twinkle 5s ease-in-out infinite alternate-reverse;
+    transition: transform 0.1s ease-out;
+}
+
+.stars-3 {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+        radial-gradient(2px 2px at 7% 15%, rgba(255,255,255,1), transparent),
+        radial-gradient(1.5px 1.5px at 23% 73%, rgba(200,220,255,0.9), transparent),
+        radial-gradient(2px 2px at 41% 52%, rgba(255,240,200,1), transparent),
+        radial-gradient(1.5px 1.5px at 59% 9%, rgba(200,200,255,0.8), transparent),
+        radial-gradient(2px 2px at 76% 67%, rgba(255,255,220,1), transparent),
+        radial-gradient(1.5px 1.5px at 88% 38%, rgba(220,200,255,0.9), transparent),
+        radial-gradient(2px 2px at 34% 85%, rgba(255,220,200,1), transparent),
+        radial-gradient(1.5px 1.5px at 67% 29%, rgba(200,255,220,0.8), transparent);
+    animation: twinkle2 3s ease-in-out infinite;
+    transition: transform 0.1s ease-out;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.6; }
+    50% { opacity: 0.9; }
+    100% { opacity: 1; }
+}
+
+@keyframes twinkle2 {
+    0%, 100% { opacity: 0.4; }
+    33% { opacity: 1; }
+    66% { opacity: 0.6; }
+}
+
+.nebula {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(94, 155, 245, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(160, 110, 219, 0.05) 0%, transparent 40%),
+        radial-gradient(ellipse at 60% 80%, rgba(232, 93, 69, 0.03) 0%, transparent 45%);
+    z-index: 0;
+    transition: transform 0.1s ease-out;
+    animation: nebulaPulse 12s ease-in-out infinite;
+}
+
+@keyframes nebulaPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.03); }
+}
+
+
+/* === ナビゲーション === */
+.nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 clamp(2rem, 5vw, 4rem);
+    height: var(--nav-height);
+    z-index: 1000;
+    background: rgba(5, 5, 16, 0.4);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav-logo {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-section-name {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.45;
+    transition: color 0.5s, opacity 0.5s;
+}
+
+/* === ソーラーシステム === */
+.main-container {
+    height: 100vh;
+    position: relative;
+}
+
+.solar-system {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: transform 0.1s ease-out;
+}
+
+.sun {
+    position: absolute;
+    bottom: -70%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(500px, 60vw, 900px);
+    height: clamp(500px, 60vw, 900px);
+    background: radial-gradient(circle at 40% 40%, #fff 0%, var(--color-sun) 10%, var(--color-accent) 50%, rgba(255, 107, 53, 0.2) 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 120px var(--color-sun), 0 0 300px rgba(255, 215, 0, 0.3), inset 0 0 100px rgba(255,100,0,0.3);
+    animation: sunPulse 6s ease-in-out infinite;
+}
+
+.sun::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 40%, rgba(255, 215, 0, 0.03) 60%, transparent 70%);
+    animation: coronaFlare 8s ease-in-out infinite;
+}
+
+@keyframes coronaFlare {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+    50% { transform: scale(1.15) rotate(15deg); opacity: 1; }
+}
+
+@keyframes sunPulse {
+    0%, 100% { box-shadow: 0 0 120px var(--color-sun), 0 0 300px rgba(255, 215, 0, 0.3); }
+    50% { box-shadow: 0 0 150px var(--color-sun), 0 0 400px rgba(255, 215, 0, 0.4); }
+}
+
+.orbit {
+    position: absolute;
+    bottom: -70%;
+    left: 50%;
+    width: 900px;
+    height: 900px;
+    margin-left: -450px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    animation: orbitSpin 80s linear infinite;
+}
+
+@keyframes orbitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.orbit-dot {
+    position: absolute;
+    border-radius: 50%;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+}
+
+.dot-1 {
+    width: 12px; height: 12px;
+    background: var(--color-planet-1);
+    box-shadow: 0 0 15px var(--color-planet-1);
+    top: 0; left: 50%; margin-left: -6px;
+}
+
+.dot-2 {
+    width: 14px; height: 14px;
+    background: var(--color-planet-2);
+    box-shadow: 0 0 15px var(--color-planet-2);
+    top: 50%; right: 0; margin-top: -7px;
+}
+
+.dot-3 {
+    width: 12px; height: 12px;
+    background: var(--color-planet-3);
+    box-shadow: 0 0 15px var(--color-planet-3);
+    bottom: 0; left: 50%; margin-left: -6px;
+}
+
+.dot-4 {
+    width: 14px; height: 14px;
+    background: var(--color-planet-4);
+    box-shadow: 0 0 15px var(--color-planet-4);
+    top: 50%; left: 0; margin-top: -7px;
+}
+
+.orbit-dot.active {
+    transform: scale(2.2);
+    box-shadow: 0 0 40px currentColor, 0 0 80px currentColor;
+}
+
+
+/* === 展開惑星 === */
+.expanded-planet {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(420px, 60vw, 660px);
+    height: clamp(420px, 60vw, 660px);
+    border-radius: 50%;
+    z-index: 10;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.expanded-planet::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 48%, color-mix(in srgb, var(--active-color) 8%, transparent) 50%, transparent 52%);
+    z-index: -1;
+    transition: background 0.6s;
+    pointer-events: none;
+}
+
+.planet-section {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(3rem, 6vw, 5rem);
+    text-align: center;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.6) rotate(10deg);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    overflow-y: auto;
+}
+
+.planet-section.active {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    pointer-events: auto;
+}
+
+.planet-section.exit {
+    opacity: 0;
+    transform: scale(1.3) rotate(-5deg);
+}
+
+.planet-section[data-index="0"] {
+    background:
+        radial-gradient(ellipse at 25% 15%, rgba(255,255,255,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 75% 85%, rgba(0,0,0,0.25) 0%, transparent 50%),
+        radial-gradient(circle, rgba(94, 155, 245, 0.75), #152d5a);
+    box-shadow: 0 0 60px var(--color-planet-1), 0 0 140px rgba(94, 155, 245, 0.12), inset 0 0 60px rgba(0,0,0,0.3);
+}
+
+.planet-section[data-index="1"] {
+    background:
+        radial-gradient(ellipse at 25% 15%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 85%, rgba(0,0,0,0.25) 0%, transparent 50%),
+        radial-gradient(circle, rgba(232, 93, 69, 0.75), #3d150e);
+    box-shadow: 0 0 60px var(--color-planet-2), 0 0 140px rgba(232, 93, 69, 0.12), inset 0 0 60px rgba(0,0,0,0.3);
+}
+
+.planet-section[data-index="2"] {
+    background:
+        radial-gradient(ellipse at 25% 15%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 85%, rgba(0,0,0,0.25) 0%, transparent 50%),
+        radial-gradient(circle, rgba(76, 201, 138, 0.75), #0c3520);
+    box-shadow: 0 0 60px var(--color-planet-3), 0 0 140px rgba(76, 201, 138, 0.12), inset 0 0 60px rgba(0,0,0,0.3);
+}
+
+.planet-section[data-index="3"] {
+    background:
+        radial-gradient(ellipse at 25% 15%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 85%, rgba(0,0,0,0.25) 0%, transparent 50%),
+        radial-gradient(circle, rgba(160, 110, 219, 0.75), #221240);
+    box-shadow: 0 0 60px var(--color-planet-4), 0 0 140px rgba(160, 110, 219, 0.12), inset 0 0 60px rgba(0,0,0,0.3);
+}
+
+/* === コンテンツタイポグラフィ === */
+.planet-section h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 30%, rgba(255,255,255,0.7));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+}
+
+.planet-section h2::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--active-color);
+    margin: 0.6rem auto 1rem;
+    border-radius: 1px;
+    opacity: 0;
+    transform: scaleX(0);
+    transition: opacity 0.5s ease 0.3s, transform 0.5s ease 0.3s;
+}
+
+.planet-section.active h2 {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.planet-section.active h2::after {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.planet-inner {
+    width: 100%;
+    max-width: 400px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease 0.35s, transform 0.6s ease 0.35s;
+}
+
+.planet-section.active .planet-inner {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.planet-section h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(0.88rem, 1.4vw, 1.05rem);
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.planet-section p {
+    font-size: clamp(0.78rem, 1.1vw, 0.88rem);
+    line-height: 1.85;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+.about-role {
+    font-size: 0.75rem !important;
+    opacity: 0.65 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem !important;
+}
+
+
+/* === About Avatar === */
+.about-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(107, 164, 247, 0.3);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+}
+
+.about-avatar:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 50px rgba(107, 164, 247, 0.5);
+}
+
+.about-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* === Works カード === */
+.work-card {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    text-align: left;
+    text-decoration: none;
+    color: inherit;
+    padding: 0.6rem 0.8rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.planet-section.active .work-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.planet-section.active .work-card:nth-child(1) { transition-delay: 0.4s; }
+.planet-section.active .work-card:nth-child(2) { transition-delay: 0.55s; }
+
+.work-card:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateX(6px) translateY(0);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+}
+
+.work-card-visual {
+    width: 56px;
+    height: 44px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.work-card:hover .work-card-visual {
+    transform: scale(1.08);
+}
+
+.work-card-number {
+    font-size: 0.7rem;
+    font-weight: 700;
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+}
+
+.work-img-1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+.work-img-2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+
+.work-card-info h3 { font-size: 0.88rem; margin: 0 0 0.1rem 0; }
+.work-card-info p { font-size: 0.7rem; opacity: 0.6; margin: 0 0 0.3rem 0; }
+
+.work-card-tech {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.work-card-tech span {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.4rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    opacity: 0.7;
+}
+
+/* ツールチップ */
+.work-card[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: rgba(10, 10, 30, 0.92);
+    color: #fff;
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 200;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.work-card[data-tooltip]:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* === Skills === */
+.skill-group { margin-bottom: 0.8rem; }
+.skill-group h3 { font-size: 0.85rem; margin-bottom: 0.4rem; opacity: 0.8; }
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    justify-content: center;
+}
+
+.skill-tags span {
+    padding: 0.2rem 0.6rem;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    font-size: 0.72rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+}
+
+.planet-section.active .skill-tags span {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.planet-section.active .skill-tags span:nth-child(1) { transition-delay: 0.4s; }
+.planet-section.active .skill-tags span:nth-child(2) { transition-delay: 0.45s; }
+.planet-section.active .skill-tags span:nth-child(3) { transition-delay: 0.5s; }
+.planet-section.active .skill-tags span:nth-child(4) { transition-delay: 0.55s; }
+.planet-section.active .skill-tags span:nth-child(5) { transition-delay: 0.6s; }
+.planet-section.active .skill-tags span:nth-child(6) { transition-delay: 0.65s; }
+
+.skill-tags span:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+/* === Contact === */
+.contact-msg { font-size: 0.9rem; margin-bottom: 1rem; opacity: 0.85; }
+
+.contact-email {
+    display: inline-block;
+    padding: 0.7rem 1.8rem;
+    background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+    color: #111;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(255,255,255,0.1), 0 0 40px rgba(160, 110, 219, 0.1);
+    position: relative;
+}
+
+.contact-email::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, var(--color-planet-4), transparent, var(--color-planet-1));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.contact-email:hover {
+    background: #fff;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 32px rgba(255,255,255,0.2), 0 0 60px rgba(160, 110, 219, 0.15);
+}
+
+.contact-email:hover::before {
+    opacity: 1;
+}
+
+.social-links {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.03);
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.planet-section.active .social-links a {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.planet-section.active .social-links a:nth-child(1) { transition-delay: 0.5s; }
+.planet-section.active .social-links a:nth-child(2) { transition-delay: 0.6s; }
+.planet-section.active .social-links a:nth-child(3) { transition-delay: 0.7s; }
+
+.social-links a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--active-color);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+/* === セクションナビ === */
+.section-nav {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 100;
+}
+
+.section-nav-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-family: var(--font-heading);
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+}
+
+.section-nav-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--active-color);
+    border-radius: 0 2px 2px 0;
+    transform: scaleY(0);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section-nav-item:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(-4px);
+}
+
+.section-nav-item.active {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--active-color);
+    color: #fff;
+    box-shadow: 0 0 15px color-mix(in srgb, var(--active-color) 20%, transparent);
+    transform: translateX(-4px);
+}
+
+.section-nav-item.active::before {
+    transform: scaleY(1);
+}
+
+/* === スクロールヒント === */
+.scroll-hint {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    color: rgba(255, 255, 255, 0.35);
+    animation: bounceDown 2.5s ease-in-out infinite;
+    transition: opacity 1s ease;
+}
+
+@keyframes bounceDown {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.3; }
+    50% { transform: translateX(-50%) translateY(10px); opacity: 0.7; }
+}
+
+/* === プログレスバー === */
+.section-progress {
+    position: fixed;
+    left: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 1px;
+    z-index: 100;
+}
+
+.section-progress-fill {
+    width: 100%;
+    background: var(--active-color);
+    border-radius: 1px;
+    transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 6px var(--active-color);
+    height: 25%;
+}
+
+/* === 惑星リング === */
+.expanded-planet::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 28%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg);
+    animation: ringRotate 25s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes ringRotate {
+    from { transform: translate(-50%, -50%) rotateX(75deg) rotateZ(0deg); }
+    to { transform: translate(-50%, -50%) rotateX(75deg) rotateZ(360deg); }
+}
+
+/* === ローディング === */
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-ring {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.06);
+    border-top-color: var(--color-sun);
+    border-right-color: rgba(255, 200, 64, 0.3);
+    animation: loadSpin 1s linear infinite;
+    box-shadow: 0 0 20px rgba(255, 200, 64, 0.15);
+}
+
+.loading-text {
+    margin-top: 1.2rem;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: rgba(255, 255, 255, 0.4);
+    animation: loadPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loadSpin { to { transform: rotate(360deg); } }
+@keyframes loadPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+body.loading .main-container,
+body.loading .nav {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.main-container, .nav {
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === レスポンシブ === */
+@media (max-width: 768px) {
+    body { cursor: auto; }
+    .cursor { display: none; }
+    .expanded-planet {
+        width: 88vw;
+        height: 88vw;
+    }
+    .planet-section { padding: clamp(2rem, 4vw, 3rem); }
+    .work-card { flex-direction: column; text-align: center; }
+    .work-card:hover { transform: none; }
+    .social-links { flex-direction: column; align-items: center; }
+    .social-links a { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+    .section-nav { right: 0.5rem; }
+    .section-nav-item { padding: 0.5rem 0.7rem; font-size: 0.65rem; min-height: 44px; display: flex; align-items: center; }
+    .section-nav-item:hover, .section-nav-item.active { transform: none; }
+    .about-avatar { width: 90px; height: 90px; }
+    .work-card[data-tooltip]::after { display: none; }
+    .scroll-hint { bottom: 1rem; }
+    .nav { padding: 0 1rem; }
+    .section-progress { display: none; }
+    .skill-tags span { min-height: 36px; display: flex; align-items: center; padding: 0.3rem 0.8rem; }
+}
+
+@media (max-width: 480px) {
+    .expanded-planet { width: 94vw; height: 94vw; }
+    .planet-section h2 { font-size: 1.3rem; }
+    .section-nav { display: none; }
+}
+
+/* === アクセシビリティ === */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .particle { display: none; }
+}
+
+/* フォーカスリング */
+:focus-visible {
+    outline: 2px solid var(--active-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.section-nav-item:focus-visible {
+    outline-offset: 2px;
+    border-radius: 20px;
+}
+
+.work-card:focus-visible {
+    outline-offset: 2px;
+    border-radius: 14px;
+}
+
+/* スキップリンク */
+.skip-link {
+    position: fixed;
+    top: -100%;
+    left: 1rem;
+    z-index: 10001;
+    padding: 0.8rem 1.5rem;
+    background: var(--color-bg);
+    color: #fff;
+    border: 2px solid var(--active-color);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: top 0.2s;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}

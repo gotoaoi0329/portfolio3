@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taro Yamada - Portfolio</title>
+    <meta name="description" content="生成AIを活用した独立型AIエージェントの設計・開発を学んでいるエンジニアのポートフォリオサイト">
+    <meta property="og:title" content="Taro Yamada - Portfolio">
+    <meta property="og:description" content="生成AIを活用した独立型AIエージェントの設計・開発を学んでいるエンジニアのポートフォリオサイト">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="dog.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Taro Yamada - Portfolio">
+    <meta name="twitter:description" content="生成AIを活用した独立型AIエージェントの設計・開発を学んでいるエンジニアのポートフォリオサイト">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+    <a href="#expanded-planet" class="skip-link">コンテンツへスキップ</a>
+    <div class="loading-screen" aria-hidden="true">
+        <div class="loading-ring"></div>
+        <div class="loading-text">ENTERING ORBIT</div>
+    </div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="stars" data-parallax="0.02" aria-hidden="true"></div>
+    <div class="stars stars-2" data-parallax="0.04" aria-hidden="true"></div>
+    <div class="stars stars-3" data-parallax="0.03" aria-hidden="true"></div>
+    <div class="nebula" data-parallax="0.01" aria-hidden="true"></div>
+
+    <header class="nav" role="banner">
+        <div class="nav-logo">Portforio Site</div>
+        <div class="nav-section-name" aria-live="polite"></div>
+    </header>
+
+    <main class="main-container" role="main">
+        <div class="solar-system" data-parallax="0.03" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="orbit">
+                <div class="orbit-dot dot-1"></div>
+                <div class="orbit-dot dot-2"></div>
+                <div class="orbit-dot dot-3"></div>
+                <div class="orbit-dot dot-4"></div>
+            </div>
+        </div>
+
+        <div class="expanded-planet" id="expanded-planet">
+            <section class="planet-section" data-index="0" aria-label="About Me">
+                <h2>About Me</h2>
+                <div class="planet-inner">
+                    <div class="about-avatar"><img src="dog.jpg" alt="山田太郎のプロフィール画像" loading="lazy"></div>
+                    <h3>山田太郎</h3>
+                    <p class="about-role">AI Engineer / Frontend Developer</p>
+                    <p>生成AIを活用した独立型AIエージェントの設計・開発を学んでいます。LLMを用いた自律的なタスク遂行や、マルチエージェントシステムの構築に取り組んでいます。</p>
+                </div>
+            </section>
+            <section class="planet-section" data-index="1" aria-label="Selected Works">
+                <h2>Selected Works</h2>
+                <div class="planet-inner">
+                    <a href="https://github.com/gotoaoi0329/pong-game" target="_blank" rel="noopener noreferrer" class="work-card" data-tooltip="JavaScript製のクラシックPongゲーム｜HTML Canvas / JavaScript">
+                        <div class="work-card-visual work-img-1">
+                            <span class="work-card-number">01</span>
+                        </div>
+                        <div class="work-card-info">
+                            <h3>Pong Game</h3>
+                            <p>Game / Development</p>
+                            <div class="work-card-tech">
+                                <span>Canvas</span><span>JavaScript</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="https://github.com/gotoaoi0329/portfolio3" target="_blank" rel="noopener noreferrer" class="work-card" data-tooltip="宇宙テーマのインタラクティブポートフォリオ｜HTML / CSS / JavaScript">
+                        <div class="work-card-visual work-img-2">
+                            <span class="work-card-number">02</span>
+                        </div>
+                        <div class="work-card-info">
+                            <h3>Portfolio Site</h3>
+                            <p>Design / Development</p>
+                            <div class="work-card-tech">
+                                <span>HTML</span><span>CSS</span><span>JS</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+            <section class="planet-section" data-index="2" aria-label="Skills & Tools">
+                <h2>Skills & Tools</h2>
+                <div class="planet-inner">
+                    <div class="skill-group">
+                        <h3>Design</h3>
+                        <div class="skill-tags">
+                            <span>Figma</span><span>Adobe XD</span><span>Photoshop</span><span>Illustrator</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Frontend</h3>
+                        <div class="skill-tags">
+                            <span>HTML/CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Vue.js</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Tools</h3>
+                        <div class="skill-tags">
+                            <span>Git</span><span>Webpack</span><span>Vite</span><span>GSAP</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="planet-section" data-index="3" aria-label="Contact">
+                <h2>Get in Touch</h2>
+                <div class="planet-inner">
+                    <p class="contact-msg">お気軽にご連絡ください</p>
+                    <a href="mailto:taro.yamada@example.com" class="contact-email">taro.yamada@example.com</a>
+                    <nav class="social-links" aria-label="SNSリンク">
+                        <a href="#" aria-label="Twitter">Twitter</a>
+                        <a href="https://github.com/gotoaoi0329" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+                        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+
+        <nav class="section-nav" aria-label="セクションナビゲーション">
+            <button class="section-nav-item active" data-index="0" aria-current="true">About</button>
+            <button class="section-nav-item" data-index="1">Works</button>
+            <button class="section-nav-item" data-index="2">Skills</button>
+            <button class="section-nav-item" data-index="3">Contact</button>
+        </nav>
+
+        <div class="scroll-hint" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+
+        <div class="section-progress" aria-hidden="true">
+            <div class="section-progress-fill"></div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
